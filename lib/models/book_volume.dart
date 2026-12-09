@@ -1,3 +1,5 @@
+import 'book.dart';
+
 class BookVolume {
   final int volumeId;
   final int mainBookId;
@@ -54,5 +56,3 @@ class BookVolume {
     );
   }
 }
-
-import 'book.dart'; // add at top of file
