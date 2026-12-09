@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/category.dart';
 import '../models/book.dart';
+import '../models/book_volume.dart';
 
 class ApiClient {
   // ⚠️ CHANGE to HTTPS domain for production. Use http only during dev.
@@ -221,6 +222,20 @@ class ApiClient {
       headers: _headers(),
     );
     return res.statusCode == 200;
+  }
+
+  // ============================================
+  // VOLUMES OF A BOOK
+  // ============================================
+  static Future<List<BookVolume>> getBookVolumes(int bookId) async {
+    final res = await http.get(
+      Uri.parse('$baseUrl/api/books/$bookId/volumes'),
+      headers: _headers(),
+    );
+    if (res.statusCode != 200) return [];
+    final json = jsonDecode(res.body);
+    final List data = json['data'] ?? [];
+    return data.map((j) => BookVolume.fromJson(j)).toList();
   }
 
   // ============================================
